@@ -6,7 +6,7 @@
 <title>Съёмка фонов CYBERSHOKE</title>
 <meta name="description" content="Настройка OBS и CS2, правила, три тира на примерах одной карты, что уходит в брак.">
 <meta property="og:title" content="Съёмка фонов CYBERSHOKE">
-<meta property="og:description" content="Настройка, правила и три тира на примерах одной карты. 50 примеров в оригинальном качестве.">
+<meta property="og:description" content="Настройка, правила и три тира на примерах одной карты. Все примеры в оригинальном качестве.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
     --brand-dim:rgba(96,128,255,.14);
     --gold:#f0b358;
     --bad:#e74c3c;
-    --bad-dim:rgba(231,76,60,.12);
+    --bad-dim:rgba(231,76,60,.1);
     --good:#5cd48b;
     --ink:#ffffff;
     --muted:#aecce4;
@@ -66,7 +66,6 @@
 
   header{border-bottom:1px solid var(--line); padding-bottom:clamp(26px,4vw,40px)}
 
-  /* ---------- nav ---------- */
   .toc{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
   .toc a{
     font-family:var(--cond); font-weight:700; font-size:12.5px; letter-spacing:.12em;
@@ -115,7 +114,6 @@
   }
   .path b{color:var(--muted); font-weight:500}
 
-  /* ---------- code block ---------- */
   .codewrap{position:relative; margin-top:12px}
   pre{
     margin:0; background:#0c0f16; border:1px solid var(--line); border-radius:8px;
@@ -137,7 +135,7 @@
     background:var(--surface); border:1px solid var(--line-soft); border-left:3px solid var(--brand);
     border-radius:8px; padding:15px 20px; color:var(--muted);
   }
-  .rules li.hard{border-left-color:var(--bad); background:var(--bad-dim)}
+  .rules li.hard{border-left-color:var(--bad); background:rgba(231,76,60,.12)}
   .rules .rl{
     display:block; font-family:var(--cond); font-weight:700; font-size:12.5px;
     letter-spacing:.14em; text-transform:uppercase; color:var(--faint); margin-bottom:5px;
@@ -147,7 +145,7 @@
   /* ---------- tiers ---------- */
   .tier{
     background:var(--surface); border:1px solid var(--line-soft); border-radius:12px;
-    padding:clamp(20px,3vw,32px); display:flex; flex-direction:column; gap:22px;
+    padding:clamp(20px,3vw,32px); display:flex; flex-direction:column; gap:18px;
     border-top:2px solid var(--tier-accent,var(--brand));
   }
   .t1{--tier-accent:#7a8697}
@@ -176,32 +174,28 @@
   }
   .hunt b{color:var(--tier-accent); font-weight:700}
 
-  /* ---------- comparison ---------- */
-  .compare{display:flex; flex-direction:column; gap:30px}
+  /* ---------- per-map comparison ---------- */
+  .compare{display:flex; flex-direction:column; gap:26px}
   .cmap{
     background:var(--surface); border:1px solid var(--line-soft); border-radius:12px;
-    padding:clamp(18px,2.5vw,26px); display:flex; flex-direction:column; gap:16px;
+    padding:clamp(18px,2.5vw,26px); display:flex; flex-direction:column; gap:18px;
   }
   .cmap-name{
     font-family:var(--mono); font-size:15px; color:var(--ink); margin:0;
     display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line-soft); padding-bottom:12px;
   }
   .cmap-name span{font-family:var(--sans); font-size:14.5px; color:var(--faint)}
-  .crow{display:flex; flex-direction:column; gap:8px}
+  .crow{display:flex; flex-direction:column; gap:9px}
   .cbadge{
-    align-self:flex-start; font-family:var(--cond); font-weight:700; font-size:11.5px;
-    letter-spacing:.14em; text-transform:uppercase;
+    align-self:flex-start; font-family:var(--cond); font-weight:700; font-size:12px;
+    letter-spacing:.16em; text-transform:uppercase;
     color:var(--tier-accent); background:color-mix(in srgb, var(--tier-accent) 14%, transparent);
     border:1px solid color-mix(in srgb, var(--tier-accent) 40%, transparent);
-    border-radius:5px; padding:3px 10px;
+    border-radius:5px; padding:4px 11px;
   }
 
   /* ---------- shots ---------- */
-  .gallery{display:flex; flex-direction:column; gap:14px}
-  .gal-label{
-    font-family:var(--cond); font-weight:700; font-size:12px; letter-spacing:.16em;
-    text-transform:uppercase; color:var(--faint); margin:6px 0 0;
-  }
   figure{margin:0; display:flex; flex-direction:column; gap:8px}
   figure a{display:block; line-height:0; border-radius:8px; overflow:hidden; border:1px solid var(--line); background:var(--raised)}
   figure a:focus-visible{outline:2px solid var(--brand); outline-offset:3px}
@@ -212,15 +206,26 @@
   }
   figcaption b{color:var(--muted); font-weight:400}
 
-  /* ---------- rejects ---------- */
-  .rejgroup{display:flex; flex-direction:column; gap:14px}
-  .rejgroup h3{
-    font-family:var(--cond); font-weight:700; text-transform:uppercase; letter-spacing:.06em;
-    font-size:16px; color:var(--bad); margin:0;
+  /* ---------- rejects: one card per cause ---------- */
+  .rejgroup{
+    background:rgba(231,76,60,.06); border:1px solid rgba(231,76,60,.28);
+    border-left:4px solid var(--bad); border-radius:12px;
+    padding:clamp(18px,2.5vw,26px); display:flex; flex-direction:column; gap:16px;
   }
-  .rejgroup .why{color:var(--muted); font-size:15.5px; margin:0; max-width:66ch}
-  .rejgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px}
-  .rejgrid figure a{border-color:var(--bad-dim)}
+  .rejhead{display:flex; align-items:flex-start; gap:16px}
+  .rejnum{
+    flex:none; width:38px; height:38px; border-radius:8px; display:grid; place-items:center;
+    font-family:var(--cond); font-weight:700; font-size:18px; color:var(--bad);
+    background:rgba(231,76,60,.14); border:1px solid rgba(231,76,60,.45);
+  }
+  .rejtext{display:flex; flex-direction:column; gap:5px}
+  .rejtext h3{
+    font-family:var(--cond); font-weight:700; text-transform:uppercase; letter-spacing:.07em;
+    font-size:19px; color:var(--bad); margin:0;
+  }
+  .rejtext p{color:var(--muted); font-size:15.5px; margin:0; max-width:66ch}
+  .rejgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:16px}
+  .rejgrid figure a{border-color:rgba(231,76,60,.3)}
   .rejgrid figcaption b{color:var(--bad)}
 
   /* ---------- authors ---------- */
@@ -266,8 +271,7 @@
       <a href="#setup">Настройка</a>
       <a href="#rules">Правила</a>
       <a href="#tiers">Три тира</a>
-      <a href="#compare">Одна карта — три тира</a>
-      <a href="#more">Ещё примеры</a>
+      <a href="#examples">Примеры</a>
       <a href="#trash">Брак</a>
       <a href="#authors">Разбор по авторам</a>
       <a href="#checklist">Перед сдачей</a>
@@ -277,7 +281,7 @@
   <section id="setup">
     <div class="sec-head">
       <h2>Настройка</h2>
-      <p class="prose">Одноразовая подготовка. Пока она не сделана, снимать смысла нет — кадр не в том разрешении или с HUD в брак уйдёт независимо от того, что на нём.</p>
+      <p class="prose">Одноразовая подготовка. Пока она не сделана, снимать смысла нет — кадр не в том разрешении или с HUD уйдёт в брак независимо от того, что на нём.</p>
     </div>
     <ol class="steps">
       <li>Скачиваем и устанавливаем <a href="https://obsproject.com" target="_blank" rel="noopener">OBS</a>.</li>
@@ -308,16 +312,14 @@
   </section>
 
   <section id="rules">
-    <div class="sec-head">
-      <h2>Правила</h2>
-    </div>
+    <div class="sec-head"><h2>Правила</h2></div>
     <ul class="rules">
       <li><span class="rl">Правило 1 · Кадр не должен быть скучным</span>
         Нам нет смысла от «второго скриншота карты для сервера». Если кадр ничем не отличается от того, что игрок и так видит каждый заход — он не нужен. Чем выше тир, тем строже это правило.</li>
       <li><span class="rl">Правило 2 · Строго те настройки, что указаны выше</span>
         То же качество, то же разрешение, та же графика. Кадр в других настройках не принимается, даже если он красивый.</li>
       <li class="hard"><span class="rl">Правило 3 · Запрещённый контент — без исключений</span>
-        Дискриминационный, непристойный, сексуально откровенный и иной контент 18+, провоцирующие высказывания, экстремистская символика и любые материалы, способные унижать достоинство людей. Полный запрет. Сюда же по факту попадают чужие мемы и постеры, которые часто висят на стенах карт — обходи их.</li>
+        Дискриминационный, непристойный, сексуально откровенный и иной контент 18+, провоцирующие высказывания, экстремистская символика и любые материалы, способные унижать достоинство людей. Полный запрет. Сюда же попадают чужие постеры и картинки, которые часто висят на стенах карт — обходи их.</li>
     </ul>
     <ul class="specs">
       <li><span class="k">Разрешение</span><p class="v">Ровно <code>3800 &times; 1000</code>, формат PNG. В профиле OBS это уже выставлено, менять ничего не нужно.</p></li>
@@ -330,12 +332,12 @@
   <section id="tiers">
     <div class="sec-head">
       <h2>Три тира</h2>
-      <p class="prose">Тир определяет, насколько редко фон достанется игроку — и, соответственно, насколько сильным должен быть кадр. Проще всего запомнить так: <b>сцена → характер → обои</b>.</p>
+      <p class="prose">Тир определяет, насколько редко фон достанется игроку — и, соответственно, насколько сильным должен быть кадр.</p>
     </div>
 
     <div class="tier t1">
       <div class="tier-top">
-        <h3 class="tier-name">Tier 1 — сцена карты</h3>
+        <h3 class="tier-name">Tier 1</h3>
         <span class="rarity">Получит почти каждый</span>
         <span class="count">снято 93</span>
       </div>
@@ -348,7 +350,7 @@
 
     <div class="tier t2">
       <div class="tier-top">
-        <h3 class="tier-name">Tier 2 — кадр с характером</h3>
+        <h3 class="tier-name">Tier 2</h3>
         <span class="rarity">Получит меньше игроков</span>
         <span class="count">снято 78</span>
       </div>
@@ -361,125 +363,85 @@
 
     <div class="tier t3">
       <div class="tier-top">
-        <h3 class="tier-name">Tier 3 — обои</h3>
+        <h3 class="tier-name">Tier 3</h3>
         <span class="rarity">Самый редкий фон</span>
         <span class="count">снято 39</span>
       </div>
       <div class="tier-copy">
         <p><b>Самый эффектный и при этом самый чистый кадр.</b> Небо, космос, облака, туман, дальняя панорама — или ровная поверхность с крупной фактурой либо узором. Мелких деталей нет вообще.</p>
-        <p>Смысл в том, что поверх этого фона ложится ник и аватарка. Чем спокойнее и ровнее кадр, тем лучше он работает как обои — и тем ценнее награда. Такие кадры найти труднее всего: их набралось 39 против 93 в первом тире, так что закладывай на них больше времени.</p>
+        <p>Смысл в том, что поверх этого фона ложится ник и аватарка. Чем спокойнее и ровнее кадр, тем лучше он работает — и тем ценнее награда. Такие кадры найти труднее всего: их набралось 39 против 93 в первом тире, так что закладывай на них больше времени.</p>
         <p class="hunt"><b>Где искать:</b> отвернись от трассы. Смотри на скайбокс, на горизонт, на большую однотонную стену или пол. Часто лучший кадр там, где играть вообще не нужно.</p>
       </div>
     </div>
   </section>
 
-  <section id="compare">
+  <section id="examples">
     <div class="sec-head">
-      <h2>Одна карта — три тира</h2>
-      <p class="prose">Самое наглядное. Все три кадра сняты на одной и той же карте — видно, как с ростом тира кадр становится чище и сильнее. Каждый пример кликабелен и открывается в оригинале.</p>
+      <h2>Примеры</h2>
+      <p class="prose">Каждый блок — одна карта и три кадра с неё. Так видно главное: разница между тирами не в том, какая карта попалась, а в том, что ты на ней выбрал. Любой пример кликабелен и открывается в оригинале.</p>
     </div>
     <div class="compare">
 
       <article class="cmap">
         <p class="cmap-name">kz_maze <span>от бетонного нутра к чистому ритму решётки</span></p>
-        <div class="crow t1"><span class="cbadge">Tier 1 · сцена</span>
+        <div class="crow t1"><span class="cbadge">Tier 1</span>
           <figure><a href="img/tier1/kz_maze_1.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier1/kz_maze_1.png" alt="Бетонные конструкции с лучом света в глубине"></a><figcaption><span>плотная геометрия, есть глубина — но это просто вид уровня</span></figcaption></figure></div>
-        <div class="crow t2"><span class="cbadge">Tier 2 · характер</span>
+        <div class="crow t2"><span class="cbadge">Tier 2</span>
           <figure><a href="img/tier2/kz_maze_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier2/kz_maze_2.png" alt="Хижина под соломенной крышей среди травы"></a><figcaption><span>появился герой кадра — хижина, вокруг спокойно</span></figcaption></figure></div>
-        <div class="crow t3"><span class="cbadge">Tier 3 · обои</span>
+        <div class="crow t3"><span class="cbadge">Tier 3</span>
           <figure><a href="img/tier3/kz_maze_3.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier3/kz_maze_3.png" alt="Деревянная решётка крупным планом"></a><figcaption><span>ни одной мелочи, только повторяющийся ритм</span></figcaption></figure></div>
       </article>
 
       <article class="cmap">
         <p class="cmap-name">kz_checkmate <span>от общего вида к шахматам и дальше в космос</span></p>
-        <div class="crow t1"><span class="cbadge">Tier 1 · сцена</span>
+        <div class="crow t1"><span class="cbadge">Tier 1</span>
           <figure><a href="img/tier1/kz_checkmate_1.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier1/kz_checkmate_1.png" alt="Белый античный храм с колоннами на фиолетовом небе"></a><figcaption><span>главный вид карты целиком — узнаётся сразу</span></figcaption></figure></div>
-        <div class="crow t2"><span class="cbadge">Tier 2 · характер</span>
+        <div class="crow t2"><span class="cbadge">Tier 2</span>
           <figure><a href="img/tier2/kz_checkmate_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier2/kz_checkmate_2.png" alt="Шахматные фигуры на мраморной доске"></a><figcaption><span>понятный сюжет: фигуры на доске</span></figcaption></figure></div>
-        <div class="crow t3"><span class="cbadge">Tier 3 · обои</span>
+        <div class="crow t3"><span class="cbadge">Tier 3</span>
           <figure><a href="img/tier3/kz_checkmate_3.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier3/kz_checkmate_3.png" alt="Фиолетовая туманность со звёздами"></a><figcaption><span>геометрии нет вообще — ровный градиент</span></figcaption></figure></div>
       </article>
 
       <article class="cmap">
-        <p class="cmap-name">kz_maga <span>от ночного двора к светлой панораме</span></p>
-        <div class="crow t1"><span class="cbadge">Tier 1 · сцена</span>
-          <figure><a href="img/tier1/kz_maga_1.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier1/kz_maga_1.png" alt="Ночной японский двор с фонарями"></a><figcaption><span>ночная сцена, свет фонарей держит кадр</span></figcaption></figure></div>
-        <div class="crow t2"><span class="cbadge">Tier 2 · характер</span>
-          <figure><a href="img/tier2/kz_maga_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier2/kz_maga_2.png" alt="Ветка сакуры и фонарь на тёмной кирпичной стене"></a><figcaption><span>деталь крупно: сакура и фонарь на глухой стене</span></figcaption></figure></div>
-        <div class="crow t3"><span class="cbadge">Tier 3 · обои</span>
-          <figure><a href="img/tier3/kz_maga_3.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier3/kz_maga_3.png" alt="Пагода за ветками сакуры на светлом небе"></a><figcaption><span>светло и воздушно, поверх такого хорошо ложится ник</span></figcaption></figure></div>
-      </article>
-
-      <article class="cmap">
-        <p class="cmap-name">kz_dojo <span>от построек над водой к лотосу крупным планом</span></p>
-        <div class="crow t1"><span class="cbadge">Tier 1 · сцена</span>
-          <figure><a href="img/tier1/kz_dojo_1.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier1/kz_dojo_1.png" alt="Деревянные постройки над водой в тёплом свете"></a><figcaption><span>вода даёт отражение, читается всё пространство</span></figcaption></figure></div>
-        <div class="crow t2"><span class="cbadge">Tier 2 · характер</span>
-          <figure><a href="img/tier2/kz_dojo_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier2/kz_dojo_2.png" alt="Деревянные ворота, обрамляющие постройки"></a><figcaption><span>ворота работают как рамка для кадра</span></figcaption></figure></div>
-        <div class="crow t3"><span class="cbadge">Tier 3 · обои</span>
-          <figure><a href="img/tier3/kz_dojo_3.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier3/kz_dojo_3.png" alt="Кувшинка на глади воды в тёплом свете"></a><figcaption><span>один крупный объект на спокойной глади</span></figcaption></figure></div>
-      </article>
-
-      <article class="cmap">
         <p class="cmap-name">kz_noir <span>от двора к интерьеру и к стене с граффити</span></p>
-        <div class="crow t1"><span class="cbadge">Tier 1 · сцена</span>
+        <div class="crow t1"><span class="cbadge">Tier 1</span>
           <figure><a href="img/tier1/kz_noir_1.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier1/kz_noir_1.png" alt="Кирпичный двор-колодец с окнами и лестницами"></a><figcaption><span>узнаваемое место, много деталей и планов</span></figcaption></figure></div>
-        <div class="crow t2"><span class="cbadge">Tier 2 · характер</span>
+        <div class="crow t2"><span class="cbadge">Tier 2</span>
           <figure><a href="img/tier2/kz_noir_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier2/kz_noir_2.png" alt="Интерьер бара с люстрой и шахматным полом"></a><figcaption><span>интерьер с настроением — уже не проходной вид</span></figcaption></figure></div>
-        <div class="crow t3"><span class="cbadge">Tier 3 · обои</span>
+        <div class="crow t3"><span class="cbadge">Tier 3</span>
           <figure><a href="img/tier3/kz_noir_3.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier3/kz_noir_3.png" alt="Стена, покрытая крупным граффити"></a><figcaption><span>плоская стена превращается в узор</span></figcaption></figure></div>
       </article>
 
       <article class="cmap">
         <p class="cmap-name">kz_kiwitown <span>от витрины к чистой фактуре</span></p>
-        <div class="crow t1"><span class="cbadge">Tier 1 · сцена</span>
+        <div class="crow t1"><span class="cbadge">Tier 1</span>
           <figure><a href="img/tier1/kz_kiwitown_1.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier1/kz_kiwitown_1.png" alt="Освещённая витрина в тёмном бетонном пространстве"></a><figcaption><span>тёмная сцена с ярким акцентом</span></figcaption></figure></div>
-        <div class="crow t2"><span class="cbadge">Tier 2 · характер</span>
+        <div class="crow t2"><span class="cbadge">Tier 2</span>
           <figure><a href="img/tier2/kz_kiwitown_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier2/kz_kiwitown_2.png" alt="Симметричный проход к освещённой двери"></a><figcaption><span>симметрия и свет в конце прохода</span></figcaption></figure></div>
-        <div class="crow t3"><span class="cbadge">Tier 3 · обои</span>
+        <div class="crow t3"><span class="cbadge">Tier 3</span>
           <figure><a href="img/tier3/kz_kiwitown_3.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier3/kz_kiwitown_3.png" alt="Фиолетово-белая кристаллическая фактура"></a><figcaption><span>чистая фактура на весь кадр</span></figcaption></figure></div>
       </article>
 
-    </div>
-  </section>
+      <article class="cmap">
+        <p class="cmap-name">kz_kiwiqualia <span>от тесного бетона к морю облаков</span></p>
+        <div class="crow t1"><span class="cbadge">Tier 1</span>
+          <figure><a href="img/tier1/kz_kiwiqualia_1.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier1/kz_kiwiqualia_1.png" alt="Бетонный колодец с деревянным полом внизу"></a><figcaption><span>тесно и подробно, читается конструкция</span></figcaption></figure></div>
+        <div class="crow t2"><span class="cbadge">Tier 2</span>
+          <figure><a href="img/tier2/kz_kiwiqualia_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier2/kz_kiwiqualia_2.png" alt="Симметричный бетонный тоннель с подсветкой"></a><figcaption><span>то же место, но собрано в симметрию со светом</span></figcaption></figure></div>
+        <div class="crow t3"><span class="cbadge">Tier 3</span>
+          <figure><a href="img/tier3/kz_kiwiqualia_3.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier3/kz_kiwiqualia_3.png" alt="Море облаков на закате"></a><figcaption><span>только небо, ни одной детали</span></figcaption></figure></div>
+      </article>
 
-  <section id="more">
-    <div class="sec-head">
-      <h2>Ещё примеры по тирам</h2>
-      <p class="prose">По десять кадров на каждый тир — уже с разных карт, чтобы было видно, что правило работает не только на удачных примерах.</p>
-    </div>
+      <article class="cmap">
+        <p class="cmap-name">kz_kiwi_hym <span>от интерьера к ковру как к узору</span></p>
+        <div class="crow t1"><span class="cbadge">Tier 1</span>
+          <figure><a href="img/tier1/kz_kiwi_hym_1.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier1/kz_kiwi_hym_1.png" alt="Серый интерьер с жёлтыми платформами и ковром"></a><figcaption><span>несколько элементов сразу, главного нет — это первый тир</span></figcaption></figure></div>
+        <div class="crow t2"><span class="cbadge">Tier 2</span>
+          <figure><a href="img/tier2/kz_kiwi_hym_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier2/kz_kiwi_hym_2.png" alt="Фонарь и комнатные растения у серой стены"></a><figcaption><span>растения и фонарь — понятная находка</span></figcaption></figure></div>
+        <div class="crow t3"><span class="cbadge">Tier 3</span>
+          <figure><a href="img/tier3/kz_kiwi_hym_3.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier3/kz_kiwi_hym_3.png" alt="Ковры на сером плиточном полу"></a><figcaption><span>ровная плоскость, ковёр работает как орнамент</span></figcaption></figure></div>
+      </article>
 
-    <div class="tier t1">
-      <div class="tier-top"><h3 class="tier-name">Tier 1</h3><span class="rarity">Сцена карты</span></div>
-      <div class="gallery">
-        <figure><a href="img/tier1/kz_key_1.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier1/kz_key_1.png" alt="Светящиеся столбы над голубой водой"></a><figcaption><b>kz_key</b><span>свет ведёт взгляд вглубь</span></figcaption></figure>
-        <figure><a href="img/tier1/kz_kzro_mountainroad_1.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier1/kz_kzro_mountainroad_1.png" alt="Мраморный каньон с дорогой над водой"></a><figcaption><b>kz_kzro_mountainroad</b><span>маршрут виден, но кадр не схема</span></figcaption></figure>
-        <figure><a href="img/tier1/kz_kiwivision_1.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier1/kz_kiwivision_1.png" alt="Бетонные комнаты с платформами и деревьями"></a><figcaption><b>kz_kiwivision</b><span>несколько планов в одном кадре</span></figcaption></figure>
-        <figure><a href="img/tier1/kz_kiwiexultation_1.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier1/kz_kiwiexultation_1.png" alt="Узкий вертикальный проход между бетонными стенами"></a><figcaption><b>kz_kiwiexultation</b><span>тесный проход, но есть глубина</span></figcaption></figure>
-      </div>
-    </div>
-
-    <div class="tier t2">
-      <div class="tier-top"><h3 class="tier-name">Tier 2</h3><span class="rarity">Кадр с характером</span></div>
-      <div class="gallery">
-        <figure><a href="img/tier2/kz_key_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier2/kz_key_2.png" alt="Деревья с золотой листвой над тёмной водой"></a><figcaption><b>kz_key</b><span>цвет делает кадр</span></figcaption></figure>
-        <figure><a href="img/tier2/kz_why_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier2/kz_why_2.png" alt="Светящиеся кубы на тёмной площадке на фоне гор"></a><figcaption><b>kz_why</b><span>объект и пустой фон за ним</span></figcaption></figure>
-        <figure><a href="img/tier2/kz_leviathan_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier2/kz_leviathan_2.png" alt="Мольберт с картиной напротив холма с руинами"></a><figcaption><b>kz_leviathan</b><span>находка, а не просто вид</span></figcaption></figure>
-        <figure><a href="img/tier2/kz_lumen_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier2/kz_lumen_2.png" alt="Красное дерево в бетонном дворе"></a><figcaption><b>kz_lumen</b><span>один яркий предмет на нейтральном</span></figcaption></figure>
-        <figure><a href="img/tier2/kz_labour_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier2/kz_labour_2.png" alt="Диван в пустой белой комнате"></a><figcaption><b>kz_labour</b><span>пустота работает на объект</span></figcaption></figure>
-        <figure><a href="img/tier2/kz_mandelbrot_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier2/kz_mandelbrot_2.png" alt="Портрет на стене в бетонном помещении"></a><figcaption><b>kz_mandelbrot</b><span>деталь, которую легко пропустить</span></figcaption></figure>
-      </div>
-    </div>
-
-    <div class="tier t3">
-      <div class="tier-top"><h3 class="tier-name">Tier 3</h3><span class="rarity">Обои</span></div>
-      <div class="gallery">
-        <figure><a href="img/tier3/kz_kiwiqualia_3.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier3/kz_kiwiqualia_3.png" alt="Море облаков на закате"></a><figcaption><b>kz_kiwiqualia</b><span>только небо, ни одной детали</span></figcaption></figure>
-        <figure><a href="img/tier3/kz_antimony_3.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier3/kz_antimony_3.png" alt="Земля над лунной поверхностью в чёрном космосе"></a><figcaption><b>kz_antimony</b><span>один объект в пустоте — но красивый</span></figcaption></figure>
-        <figure><a href="img/tier3/kz_kiwislide_3.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier3/kz_kiwislide_3.png" alt="Заснеженные горы в облаках"></a><figcaption><b>kz_kiwislide</b><span>дальний план без геометрии карты</span></figcaption></figure>
-        <figure><a href="img/tier3/kzpro_only_up_extended_3.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier3/kzpro_only_up_extended_3.png" alt="Каменная статуя в тумане над долиной"></a><figcaption><b>kzpro_only_up_extended</b><span>туман убирает всё лишнее</span></figcaption></figure>
-        <figure><a href="img/tier3/kz_combobreaker_3.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/tier3/kz_combobreaker_3.png" alt="Снежные горы под голубым небом"></a><figcaption><b>kz_combobreaker</b><span>панорама вместо уровня</span></figcaption></figure>
-      </div>
     </div>
   </section>
 
@@ -490,8 +452,13 @@
     </div>
 
     <div class="rejgroup">
-      <h3>1 · Пересвет</h3>
-      <p class="why">Солнце или лампа выжигает часть кадра в белое. Отойди, поверни камеру или найди точку, где источник света не бьёт в объектив.</p>
+      <div class="rejhead">
+        <div class="rejnum">1</div>
+        <div class="rejtext">
+          <h3>Пересвет</h3>
+          <p>Солнце или лампа выжигает часть кадра в белое. Отойди, поверни камеру или найди точку, где источник света не бьёт в объектив.</p>
+        </div>
+      </div>
       <div class="rejgrid">
         <figure><a href="img/trash/kz_kiwideath_1.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/trash/kz_kiwideath_1.png" alt="Кадр, выжженный солнцем до белого пятна"></a><figcaption><b>kz_kiwideath</b><span>солнце съело половину кадра</span></figcaption></figure>
         <figure><a href="img/trash/kz_key_4.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/trash/kz_key_4.png" alt="Пересвеченный белый интерьер без контраста"></a><figcaption><b>kz_key</b><span>белый интерьер без контраста</span></figcaption></figure>
@@ -499,8 +466,13 @@
     </div>
 
     <div class="rejgroup">
-      <h3>2 · Темнота</h3>
-      <p class="why">Ничего не разобрать. Ищи освещённый участок или другую точку на карте — тёмный кадр не спасает даже красивая геометрия.</p>
+      <div class="rejhead">
+        <div class="rejnum">2</div>
+        <div class="rejtext">
+          <h3>Темнота</h3>
+          <p>Ничего не разобрать. Ищи освещённый участок или другую точку на карте — тёмный кадр не спасает даже красивая геометрия.</p>
+        </div>
+      </div>
       <div class="rejgrid">
         <figure><a href="img/trash/kz_kiwi_lars_1.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/trash/kz_kiwi_lars_1.png" alt="Тёмный коридор, в котором почти ничего не видно"></a><figcaption><b>kz_kiwi_lars</b><span>сцена тонет в чёрном</span></figcaption></figure>
         <figure><a href="img/trash/kz_old_depression_3.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/trash/kz_old_depression_3.png" alt="Очень тёмное сине-чёрное помещение"></a><figcaption><b>kz_old_depression</b><span>виден только один источник света</span></figcaption></figure>
@@ -509,8 +481,13 @@
     </div>
 
     <div class="rejgroup">
-      <h3>3 · Пустота</h3>
-      <p class="why">Пара блоков посреди серой или чёрной заливки. Не путать с третьим тиром: там фон ровный и красивый, а здесь просто ничего нет. Подойди ближе и заполни кадр.</p>
+      <div class="rejhead">
+        <div class="rejnum">3</div>
+        <div class="rejtext">
+          <h3>Пустота</h3>
+          <p>Пара блоков посреди серой или чёрной заливки. Не путать с третьим тиром: там фон ровный и красивый, а здесь просто ничего нет. Подойди ближе и заполни кадр.</p>
+        </div>
+      </div>
       <div class="rejgrid">
         <figure><a href="img/trash/kz_kiwionerous_5.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/trash/kz_kiwionerous_5.png" alt="Пара построек в большом пустом тёмном пространстве"></a><figcaption><b>kz_kiwionerous</b><span>объект занимает пятую часть кадра</span></figcaption></figure>
         <figure><a href="img/trash/kz_16pillars_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/trash/kz_16pillars_2.png" alt="Два тонких моста в звёздном небе"></a><figcaption><b>kz_16pillars</b><span>две тонкие линии на пустом фоне</span></figcaption></figure>
@@ -519,8 +496,13 @@
     </div>
 
     <div class="rejgroup">
-      <h3>4 · Муть и каша</h3>
-      <p class="why">Туман съедает контраст и всё сливается — или наоборот, в кадре куча геометрии без главного, обрезанной по краям. Глазу не за что зацепиться.</p>
+      <div class="rejhead">
+        <div class="rejnum">4</div>
+        <div class="rejtext">
+          <h3>Муть и каша</h3>
+          <p>Туман съедает контраст и всё сливается — или наоборот, в кадре куча геометрии без главного, обрезанной по краям. Глазу не за что зацепиться.</p>
+        </div>
+      </div>
       <div class="rejgrid">
         <figure><a href="img/trash/kz_noir_5.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/trash/kz_noir_5.png" alt="Серый город в тумане с низким контрастом"></a><figcaption><b>kz_noir</b><span>туман убил контраст</span></figcaption></figure>
         <figure><a href="img/trash/kz_igneous_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/trash/kz_igneous_2.png" alt="Каменный каньон со множеством столбов"></a><figcaption><b>kz_igneous</b><span>много всего, главного нет</span></figcaption></figure>
@@ -528,17 +510,27 @@
     </div>
 
     <div class="rejgroup">
-      <h3>5 · Надписи и чужой контент</h3>
-      <p class="why">Таблички с текстом, мемы, аниме-постеры, чужие аватарки. Отдельно смотри правило 3 — часть такого контента запрещена жёстко, без исключений.</p>
+      <div class="rejhead">
+        <div class="rejnum">5</div>
+        <div class="rejtext">
+          <h3>Надписи и чужой контент</h3>
+          <p>Таблички с текстом, мемы, постеры, чужие картинки. Отдельно смотри правило 3 — часть такого контента запрещена жёстко, без исключений.</p>
+        </div>
+      </div>
       <div class="rejgrid">
-        <figure><a href="img/trash/kz_ggsh_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/trash/kz_ggsh_2.png" alt="Стена, увешанная аниме-картинками и мемами"></a><figcaption><b>kz_ggsh</b><span>чужие картинки во весь кадр</span></figcaption></figure>
+        <figure><a href="img/trash/kz_ggsh_2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/trash/kz_ggsh_2.png" alt="Стена, увешанная чужими картинками"></a><figcaption><b>kz_ggsh</b><span>чужие картинки во весь кадр</span></figcaption></figure>
         <figure><a href="img/trash/kz_jakke_4.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/trash/kz_jakke_4.png" alt="Красная комната с текстовой табличкой"></a><figcaption><b>kz_jakke</b><span>табличка с текстом в центре</span></figcaption></figure>
       </div>
     </div>
 
     <div class="rejgroup">
-      <h3>6 · Служебная разметка и схемы</h3>
-      <p class="why">Зелёные и оранжевые полосы триггеров, зоны старта и финиша, стрелки-указатели. Сюда же — трасса, снятая в лоб или сверху: получается разметка маршрута, а не кадр.</p>
+      <div class="rejhead">
+        <div class="rejnum">6</div>
+        <div class="rejtext">
+          <h3>Служебная разметка и схемы</h3>
+          <p>Зелёные и оранжевые полосы триггеров, зоны старта и финиша, стрелки-указатели. Сюда же — трасса, снятая в лоб или сверху: получается разметка маршрута, а не кадр.</p>
+        </div>
+      </div>
       <div class="rejgrid">
         <figure><a href="img/trash/kz_woodstock_v2.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/trash/kz_woodstock_v2.png" alt="Песчаная яма с брёвнами и зелёной полосой триггера"></a><figcaption><b>kz_woodstock_v2</b><span>зелёная полоса триггера в кадре</span></figcaption></figure>
         <figure><a href="img/trash/kz_nightcastle.png" target="_blank" rel="noopener"><img class="shot" loading="lazy" width="3800" height="1000" src="img/trash/kz_nightcastle.png" alt="Тёмное помещение с белыми стрелками-указателями"></a><figcaption><b>kz_nightcastle</b><span>стрелки-указатели</span></figcaption></figure>
@@ -568,7 +560,7 @@
         <div class="author-head"><h3>manjiro sano</h3><span class="rate">37 из 108 · 34%</span></div>
         <ul>
           <li><b>Кадры без сюжета.</b> Пустые комнаты, проходные коридоры, случайный угол — снято подряд, глазу не за что зацепиться.</li>
-          <li><b>Надписи и чужие картинки.</b> Таблички с текстом, мемы, аниме-постеры. См. правило 3.</li>
+          <li><b>Надписи и чужие картинки.</b> Таблички с текстом, постеры, мемы. См. правило 3.</li>
           <li><b>Пересвет и ракурс.</b> Белые интерьеры без контраста, камера смотрит в потолок или в стену.</li>
         </ul>
         <p class="fix"><b>Что менять:</b> до нажатия кнопки решать, что в кадре главное. Если ответа нет — кадр не нужен.</p>
@@ -611,7 +603,7 @@
       <h2>Перед сдачей</h2>
       <ul>
         <li><span>3800 &times; 1000, PNG, максимальная графика, команды из шага 6 применены</span></li>
-        <li><span>Три кадра с карты: сцена, находка, обои</span></li>
+        <li><span>Три кадра с карты — по одному в каждый тир</span></li>
         <li><span>Имя файла — точное название карты строчными буквами</span></li>
         <li><span>Не темно, не пересвечено, не пусто, есть на чём остановить взгляд</span></li>
         <li><span>Нет надписей, чужих картинок и служебной разметки</span></li>

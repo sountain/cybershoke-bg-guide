@@ -626,11 +626,22 @@
     btn.addEventListener("click", function () {
       var pre = document.getElementById(btn.dataset.copy);
       if (!pre) return;
-      navigator.clipboard.writeText(pre.textContent.trim()).then(function () {
-        var old = btn.textContent;
-        btn.textContent = "Скопировано";
-        setTimeout(function () { btn.textContent = old; }, 1600);
-      });
+      var old = btn.textContent;
+      var flash = function (msg) {
+        btn.textContent = msg;
+        setTimeout(function () { btn.textContent = old; }, 1800);
+      };
+      var select = function () {
+        var r = document.createRange();
+        r.selectNodeContents(pre);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      };
+      if (!navigator.clipboard) { select(); flash("Выделено — Ctrl+C"); return; }
+      navigator.clipboard.writeText(pre.textContent.trim())
+        .then(function () { flash("Скопировано"); })
+        .catch(function () { select(); flash("Выделено — Ctrl+C"); });
     });
   });
 </script>
